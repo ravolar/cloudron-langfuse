@@ -75,3 +75,6 @@
 
 [0.1.25]
 * Update Langfuse to 4.90.0 (https://github.com/langfuse/langfuse/releases/tag/v4.90.0)
+
+[0.1.26]
+* Update Langfuse to 4.91.0 (https://github.com/langfuse/langfuse/releases/tag/v4.91.0)
