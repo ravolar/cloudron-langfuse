@@ -23,16 +23,20 @@ FROM docker.io/versity/versitygw:v1.9.0@sha256:eb7f786fcd91e72194e48fcf1ac16302d
 
 FROM docker.io/cloudron/base:6.0.0@sha256:9bed4c8fa880645f8e669041ee28febe941481d00e9445e3e5a5483cb541d09b
 
-# cloudron/base has no Node.js. The upstream images run RHEL's Node 24. Its layout changes between
-# upstream builds: either a single binary with ICU built in (4.70.1), or a small launcher plus
-# libnode and a separate ICU data file at a compiled-in path (4.70.0, 4.71.0). Both are glibc, so
+# cloudron/base has no Node.js. The upstream images run RHEL's Node (24 up to 4.94.0, 26 since
+# 4.95.0). Its layout changes between upstream builds: either a single binary with ICU built in
+# (4.70.1), or a small launcher plus libnode and a separate ICU data file at a compiled-in,
+# major-versioned path (/usr/share/node-<major>/icudata). Both are glibc, so
 # they run on the base's newer glibc; copy whichever parts exist. The gate below checks that Node
 # starts and that Intl.Segmenter works (without ICU data it segfaults).
 RUN --mount=type=bind,from=web,source=/,target=/web \
     set -eu; \
     cp /web/usr/bin/node /usr/local/bin/node; \
     for lib in /web/lib64/libnode.so.*; do [ -e "${lib}" ] && cp "${lib}" /usr/local/lib/; done; \
-    if [ -d /web/usr/share/node-24/icudata ]; then mkdir -p /usr/share/node-24 && cp -r /web/usr/share/node-24/icudata /usr/share/node-24/; fi; \
+    for icu in /web/usr/share/node-*/icudata; do \
+        [ -d "${icu}" ] || continue; d="/usr/share/$(basename "$(dirname "${icu}")")"; \
+        mkdir -p "${d}" && cp -r "${icu}" "${d}/"; \
+    done; \
     ldconfig
 
 # Each tree keeps the upstream /app layout, so paths relative to the working directory match.
