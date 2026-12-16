@@ -93,3 +93,6 @@
 
 [0.1.31]
 * Update Langfuse to 4.98.0 (https://github.com/langfuse/langfuse/releases/tag/v4.98.0)
+
+[0.1.32]
+* Update Langfuse to 4.99.0 (https://github.com/langfuse/langfuse/releases/tag/v4.99.0)
