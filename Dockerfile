@@ -14,8 +14,8 @@
 # engines) and the ClickHouse setup are adapted from OrcVole's langfuse-cloudron (MIT),
 # https://github.com/OrcVole/langfuse-cloudron.
 
-FROM ghcr.io/langfuse/langfuse:4.99.0@sha256:fe8515dcdbf7c3bc75ac5a48d644e76aad925f843c532cf30ffb381843896eed AS web
-FROM ghcr.io/langfuse/langfuse-worker:4.99.0@sha256:973218e5588f79a87ba9a52d4bda92e921cc72399d2804bf102db30a5f121103 AS worker
+FROM ghcr.io/langfuse/langfuse:4.100.0@sha256:b87a6179de6a955c4ce7b6f230e240b68ca0edcdb58abcaf064b321f7fc51b97 AS web
+FROM ghcr.io/langfuse/langfuse-worker:4.100.0@sha256:1d767b19e65d55b6e9c91a2cc8294ac99c661702bf6bfd2eecfa2a3ead4cce85 AS worker
 # Langfuse v4 recommends ClickHouse 26.4 (25.12 is the minimum).
 FROM docker.io/clickhouse/clickhouse-server:26.4@sha256:c7796a1335d14385c052f10061cf719f4a368a908432ec25980860b1333e9ccd AS clickhouse
 # Versity S3 Gateway (Apache-2.0): a maintained S3 server over a plain directory, a static binary.
