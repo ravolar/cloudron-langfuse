@@ -102,7 +102,9 @@ start_app() {
 
 wait_ready() {
     for _ in $(seq 1 150); do
-        if [[ "$(status "${ORIGIN}/api/public/health")" == 200 && "$(status "${ORIGIN}/auth/sign-in")" == 200 ]]; then
+        # The worker starts on its own schedule (slower on CI runners); ready means all of it is up.
+        if [[ "$(status "${ORIGIN}/api/public/health")" == 200 && "$(status "${ORIGIN}/auth/sign-in")" == 200 ]] \
+            && app_exec curl -sf http://127.0.0.1:3030/api/health >/dev/null 2>&1; then
             return 0
         fi
         logs=$(docker logs "${ID}-app" 2>&1)  # captured first: `docker logs | grep -q` under pipefail can SIGPIPE
