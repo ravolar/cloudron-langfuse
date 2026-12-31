@@ -114,3 +114,6 @@
 
 [0.1.38]
 * Update Langfuse to 4.107.0 (https://github.com/langfuse/langfuse/releases/tag/v4.107.0)
+
+[0.1.39]
+* Update Langfuse to 4.108.0 (https://github.com/langfuse/langfuse/releases/tag/v4.108.0)
